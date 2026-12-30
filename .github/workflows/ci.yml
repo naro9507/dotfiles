@@ -26,7 +26,7 @@ jobs:
           MISE_CONFIG_DIR: ${{ github.workspace }}/config/mise
           MISE_ENV: work
         run: |
-          mise lock --global
+          mise lock --global --platform macos-arm64
           git diff --exit-code -- config/mise
 
   # まっさらなMacに、実際にアプリとCLIと設定を入れて確かめる

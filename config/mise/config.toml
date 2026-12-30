@@ -2,7 +2,6 @@
 # terraformや言語の版は、使うリポジトリの mise.toml に書く。
 [settings]
 lockfile = true
-lockfile_platforms = ["macos-arm64"]
 minimum_release_age = "3d" # 公開直後の版を避ける
 
 [tools]
