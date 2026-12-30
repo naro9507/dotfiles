@@ -66,7 +66,7 @@ run = "xargs -n1 code --install-extension < config/vscode/extensions.txt"
 [tasks.lint]
 description = "シェル、CI、秘密の混入を調べる"
 run = [
-  "mise x shellcheck -- shellcheck scripts/*.sh .githooks/pre-commit",
+  "mise x shellcheck -- shellcheck scripts/*.sh .github/scripts/*.sh .githooks/pre-commit",
   "mise x actionlint -- actionlint",
   "mise x gitleaks -- gitleaks dir . --redact --no-banner",
 ]

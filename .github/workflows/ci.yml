@@ -29,35 +29,16 @@ jobs:
           mise lock --global --platform macos-arm64
           git diff --exit-code -- config/mise
 
-  # まっさらなMacに、実際にアプリとCLIと設定を入れて確かめる
+  # まっさらなMacに、実際にアプリとCLIと設定を入れて確かめる。
+  # 用途ごとにMacを分けると割り当て待ちで打ち切られやすいので、1台で順に確かめる。
   bootstrap:
     runs-on: macos-latest
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        profile: [work, personal]
-    env:
-      MISE_ENV: ${{ matrix.profile }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - run: curl -fsSL https://mise.run | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: mise trust
-      - name: 変更内容を表示する
-        run: mise bootstrap --dry-run
-      - name: 適用する
-        run: mise bootstrap --force-dotfiles
-      - name: 設定どおりになったか確かめる
-        run: |
-          mise dot status
-          mise bootstrap packages status --missing
-          mise bootstrap macos defaults status
-          cd "$HOME" && mise ls --current --missing
-      - name: 新しいシェルで動くか確かめる
-        run: |
-          zsh -lic 'for c in aws delta fzf gh ghq gitleaks jq lazygit rg sheldon starship gcloud; do whence -p $c || exit 1; done; whence -w git-grep cd-gitroot; alias lzg'
-      - name: ツールの書き込みでリポジトリが汚れないか確かめる
-        run: |
-          git config --global test.value 1
-          git status --short
-          test -z "$(git status --porcelain)"
+      - name: 会社用
+        run: .github/scripts/check-bootstrap.sh work
+      - name: 私用
+        run: .github/scripts/check-bootstrap.sh personal
