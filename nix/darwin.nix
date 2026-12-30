@@ -11,7 +11,7 @@
     enable = true;
     onActivation = {
       autoUpdate = true;
-      cleanup = "zap";
+      cleanup = "none"; # miseへ移行中。"zap"だと一覧から外したアプリが設定ごと消える
       upgrade = true;
     };
     casks = [

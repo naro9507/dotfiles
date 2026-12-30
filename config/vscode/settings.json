@@ -3,9 +3,8 @@
   "editor.bracketPairColorization.enabled": true,
   "workbench.colorTheme": "FlatUI Dark",
   "workbench.iconTheme": "material-icon-theme",
-  "terminal.integrated.fontFamily": "MesloLGS NF",
+  "terminal.integrated.fontFamily": "'MesloLGS Nerd Font Mono', 'MesloLGS NF'",
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "eslint.runtime": "/Users/ishikawanaohiro/.anyenv/envs/nodenv/shims/node",
   "editor.formatOnSave": true,
   "[markdown]": {
     "editor.formatOnSave": false
@@ -36,38 +35,9 @@
     "/node_modules/": true
   },
   /**
-  "vs-kubernetes": {
-    "vscode-kubernetes.helm-path.mac": "/Users/ishikawanaohiro/.vs-kubernetes/tools/helm/darwin-arm64/helm",
-    "vscode-kubernetes.minikube-path.mac": "/Users/ishikawanaohiro/.vs-kubernetes/tools/minikube/darwin-arm64/minikube",
-    "vscode-kubernetes.kubectl-path.mac": "/Users/ishikawanaohiro/.vs-kubernetes/tools/kubectl/kubectl",
-    "vs-kubernetes.crd-code-completion": "enabled"
-  },
   "redhat.telemetry.enabled": true,
   **/
-  "sqltools.connections": [
-    {
-      "previewLimit": 50,
-      "server": "localhost",
-      "port": 5432,
-      "driver": "PostgreSQL",
-      "name": "resily-new-local",
-      "database": "resily",
-      "username": "postgres",
-      "password": "password"
-    },
-    {
-      "previewLimit": 50,
-      "server": "localhost",
-      "port": 5432,
-      "driver": "PostgreSQL",
-      "name": "one-on-one-local",
-      "database": "one-on-one",
-      "username": "postgres",
-      "password": "password"
-    }
-  ],
   // "sql-formatter.uppercase": true,
-
   "go.toolsManagement.autoUpdate": true,
   "[go]": {
     "editor.defaultFormatter": "golang.go"
@@ -76,18 +46,6 @@
   "go.lintTool": "golangci-lint",
   "go.lintFlags": ["--fast"],
   "go.buildTags": "debug",
-  "go.toolsEnvVars": {
-    "TEST_DATABASE_ADMIN_USER": "postgres",
-    "TEST_DATABASE_ADMIN_USER_PASSWORD": "password",
-    "TEST_DATABASE_USER": "app_user",
-    "TEST_DATABASE_PASSWORD": "n8QzTZFg9W32-DtVAtuhswA2Wp_YxvYK",
-    "TEST_DATABASE_HOST": "localhost",
-    "TEST_DATABASE_PORT": "5433",
-    "TEST_DATABASE_DATABASE": "resily",
-    "TEST_DATABASE_DSN": "postgres://app_user:n8QzTZFg9W32-DtVAtuhswA2Wp_YxvYK@localhost:5433/resily?sslmode=disable",
-    "TEST_DATABASE_ADMIN_DSN": "postgres://postgres:password@localhost:5433/resily?sslmode=disable"
-  },
-
   "graphql-config.load.legacy": true,
   "vscode-graphql.debug": true,
   "cSpell.languageSettings": [],
@@ -101,9 +59,6 @@
   /**
   "debug.javascript.autoAttachFilter": "always",
   "debug.javascript.usePreviewAutoAttach": false,
-  "debug.javascript.defaultRuntimeExecutable": {
-    "node": "/Users/ishikawanaohiro/.anyenv/envs/nodenv/shims/node"
-  },
   **/
   "githubPullRequests.pullBranch": "never",
   "editor.stickyScroll.enabled": true,
