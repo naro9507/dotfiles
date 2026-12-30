@@ -2,6 +2,8 @@
 # miseの設定ファイルでは宣言できないmacOS設定。必要なときだけ mise run macos-extra で動かす。
 set -uo pipefail
 
+# タイムゾーン(miseの設定だと、反映後の確認に失敗して全体が止まる)
+sudo systemsetup -settimezone Asia/Tokyo
 # 起動音を消す
 sudo nvram SystemAudioVolume=" "
 # 充電中はスリープしない

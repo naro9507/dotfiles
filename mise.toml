@@ -72,9 +72,6 @@ run = [
 ]
 
 # --- macOS ---------------------------------------------------------------
-[bootstrap.settings.host]
-timezone = "Asia/Tokyo"
-
 [bootstrap.settings.macos.power]
 lidwake = true
 displaysleep = 15
