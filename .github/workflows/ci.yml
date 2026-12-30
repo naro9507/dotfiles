@@ -5,6 +5,10 @@ on:
     branches: [master]
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -46,6 +50,10 @@ jobs:
           mise bootstrap packages status --missing
           mise bootstrap macos defaults status
           cd "$HOME" && mise ls --current --missing
+      - name: 固定した版とリポジトリの差分を表示する
+        run: |
+          git status --short
+          for f in config/mise/*.lock; do echo "--- $f"; cat "$f"; done
       - name: 新しいシェルで動くか確かめる
         run: |
           zsh -lic 'for c in aws delta fzf gh ghq gitleaks jq lazygit rg sheldon starship gcloud; do whence -p $c || exit 1; done; whence -w git-grep cd-gitroot; alias lzg'
