@@ -1,0 +1,168 @@
+# 共通の設定。会社用は mise.work.toml、私用は mise.personal.toml に書く。
+# どちらを使うかは ~/.config/mise/miserc.local.toml の env で決まる(READMEを参照)。
+min_version = "2026.12.0"
+
+[bootstrap.brew]
+adopt = true # 導入済みのアプリを入れ直さずに引き継ぐ
+
+[bootstrap.packages]
+"brew:git" = "latest"
+"brew-cask:claude" = "latest"
+"brew-cask:chatgpt" = "latest" # Codexを含む
+"brew-cask:google-chrome" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:karabiner-elements" = "latest"
+"brew-cask:gcloud-cli" = "latest"
+"brew-cask:font-meslo-lg-nerd-font" = "latest"
+
+[dotfiles]
+"~/.config/mise" = { source = "config/mise" }
+"~/.zshenv" = { source = "config/zsh/zshenv" }
+"~/.zshrc" = { source = "config/zsh/zshrc" }
+"~/.config/zsh" = { source = "config/zsh" }
+"~/.config/sheldon/plugins.toml" = { source = "config/sheldon/plugins.toml" }
+"~/.config/starship.toml" = { source = "config/starship.toml" }
+"~/.config/git/config" = { source = "config/git/config" }
+"~/.config/git/ignore" = { source = "config/git/ignore" }
+"~/.czrc" = { source = "config/czrc" }
+"~/Library/Application Support/Code/User/settings.json" = { source = "config/vscode/settings.json" }
+
+# AIエージェント。skillを足すときは、ClaudeとCodexの2行を追加する。
+"~/.config/agents" = { source = "agents" }
+"~/.claude/CLAUDE.md/shared" = { line = "@~/.config/agents/AGENTS.md" }
+"~/.codex/AGENTS.md" = { source = "agents/AGENTS.md" }
+"~/.claude/skills/design-to-pr" = { source = "agents/skills/design-to-pr" }
+"~/.agents/skills/design-to-pr" = { source = "agents/skills/design-to-pr" }
+# すでに値があるキーは変えない(会社の拒否ルールなどを消さないため)
+"~/.claude/settings.json/shared" = { source = "agents/claude/settings.json", merge = "missing" }
+"~/.claude.json/mcp" = { source = "agents/claude/mcp.json", merge = true, prune = true, permissions = "0600" }
+"~/.codex/config.toml/mcp" = { source = "agents/codex/mcp.toml", merge = true, prune = true, permissions = "0600" }
+
+[bootstrap.hooks.pre-dotfiles]
+description = "以前のリンクを片付ける"
+run = "{{ config_root }}/scripts/prepare-home.sh"
+
+[bootstrap.hooks.post-dotfiles]
+description = "このリポジトリのコミット前チェックを有効にする"
+run = "git -C {{ config_root }} config core.hooksPath .githooks"
+
+[tasks.bootstrap]
+description = "CLIを入れて、残りの作業を案内する"
+run = "{{ config_root }}/scripts/finish.sh"
+
+[tasks.git-identity]
+description = "Gitの名前・メール・署名鍵を設定する(リポジトリには入らない)"
+run = "scripts/git-identity.sh"
+
+[tasks.macos-extra]
+description = "miseで宣言できないmacOS設定を適用する(sudoを使う)"
+run = "scripts/macos-extra.sh"
+
+[tasks.vscode-extensions]
+description = "VS Codeの拡張機能を入れる"
+run = "xargs -n1 code --install-extension < config/vscode/extensions.txt"
+
+[tasks.lint]
+description = "シェル、CI、秘密の混入を調べる"
+run = [
+  "mise x shellcheck -- shellcheck scripts/*.sh .githooks/pre-commit",
+  "mise x actionlint -- actionlint",
+  "mise x gitleaks -- gitleaks dir . --redact --no-banner",
+]
+
+# --- macOS ---------------------------------------------------------------
+[bootstrap.settings.host]
+timezone = "Asia/Tokyo"
+
+[bootstrap.settings.macos.power]
+lidwake = true
+displaysleep = 15
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleHighlightColor = "0.764700 0.976500 0.568600"
+AppleKeyboardUIMode = 3
+AppleShowAllExtensions = true
+AppleShowScrollBars = "Always"
+NSAutomaticCapitalizationEnabled = false
+NSAutomaticDashSubstitutionEnabled = false
+NSAutomaticPeriodSubstitutionEnabled = false
+NSAutomaticQuoteSubstitutionEnabled = false
+NSAutomaticSpellingCorrectionEnabled = false
+NSDisableAutomaticTermination = true
+NSDocumentSaveNewDocumentsToCloud = false
+NSNavPanelExpandedStateForSaveMode = true
+NSNavPanelExpandedStateForSaveMode2 = true
+NSToolbarTitleViewRolloverDelay = 0.0
+NSUseAnimatedFocusRing = false
+PMPrintingExpandedStateForPrint = true
+PMPrintingExpandedStateForPrint2 = true
+"com.apple.mouse.tapBehavior" = 1
+"com.apple.springing.enabled" = true
+"com.apple.swipescrolldirection" = true
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+autohide-delay = 0.0
+autohide-time-modifier = 0.0
+enable-spring-load-actions-on-all-items = true
+expose-animation-duration = 0.1
+expose-group-by-app = false
+launchanim = false
+mineffect = "scale"
+show-process-indicators = true
+showhidden = true
+tilesize = 36
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+AppleShowAllFiles = true
+DisableAllAnimations = true
+FXDefaultSearchScope = "SCcf" # 検索は今のフォルダーから
+FXEnableExtensionChangeWarning = false
+NewWindowTarget = "PfDe"
+NewWindowTargetPath = "file://{{ env.HOME }}/Desktop/"
+QuitMenuItem = true
+ShowExternalHardDrivesOnDesktop = true
+ShowHardDrivesOnDesktop = true
+ShowMountedServersOnDesktop = true
+ShowPathbar = true
+ShowRemovableMediaOnDesktop = true
+ShowStatusBar = true
+WarnOnEmptyTrash = false
+
+[bootstrap.settings.macos.defaults."com.apple.screencapture"]
+disable-shadow = true
+location = "{{ env.HOME }}/Desktop"
+type = "png"
+
+[bootstrap.settings.macos.defaults]
+"com.apple.CrashReporter" = { DialogType = "none" }
+"com.apple.desktopservices" = { DSDontWriteNetworkStores = true, DSDontWriteUSBStores = true }
+"com.apple.driver.AppleBluetoothMultitouch.trackpad" = { Clicking = true }
+"com.apple.print.PrintingPrefs" = { "Quit When Finished" = true }
+"com.apple.screensaver" = { askForPassword = 1, askForPasswordDelay = 0 }
+"com.apple.systempreferences" = { NSQuitAlwaysKeepsWindows = true }
+"com.google.Chrome" = { PMPrintingExpandedStateForPrint2 = true }
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "NSGlobalDomain"
+key = "com.apple.mouse.tapBehavior"
+host = "current"
+value = 1
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.loginwindow"
+key = "AdminHostInfo"
+scope = "system"
+value = "HostName"
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.loginwindow"
+key = "showInputMenu"
+scope = "system"
+value = true
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.windowserver"
+key = "DisplayResolutionEnabled"
+scope = "system"
+value = true

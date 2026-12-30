@@ -1,0 +1,11 @@
+# 会社用のMacだけに入れるアプリ。
+# 会社が配布しているアプリは、ここから外す。社内ツール名は mise.work.local.toml(Git対象外)に書く。
+[bootstrap.packages]
+"brew-cask:1password" = "latest"
+"brew-cask:docker-desktop" = "latest"
+"brew-cask:figma" = "latest"
+"brew-cask:slack" = "latest"
+"brew-cask:zoom" = "latest"
+"brew-cask:proxyman" = "latest"
+"brew-cask:dbgate" = "latest"
+"brew-cask:elasticvue" = "latest"
