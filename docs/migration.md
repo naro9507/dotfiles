@@ -1,58 +1,54 @@
 # NixからmiseへのMacの移行
 
-移行が終わるまで、**古いコミットのまま`darwin-rebuild switch`を実行しないでください**。一覧にないアプリが設定ごと消えます。
+**`darwin-rebuild switch`は実行しないでください**。古い設定のまま実行すると、一覧にないアプリが設定ごと消えます。移行には必要ありません。
 
-## 1. 手元の値を退避する
+## 1. 移行スクリプトを実行する
 
-`~/.gitconfig`はリポジトリへのリンクなので、変更が残っていると`git pull`が止まります。
-
-```bash
-cd ~/dotfiles && mkdir -p ~/dotfiles-backup && cp .gitconfig .zshenv_local .zshenv_secrets_local setting/vscode/settings.json ~/dotfiles-backup/
-```
+WezTerm以外のターミナル(macOS標準のターミナルなど)で実行します。最後の`personal`は、会社のMacでは`work`に変えます。
 
 ```bash
-git status --short
+cd ~/dotfiles && git fetch origin && git show origin/master:scripts/migrate-from-nix.sh > /tmp/migrate.sh && bash /tmp/migrate.sh personal
 ```
 
-ほかにも残したい変更があれば、同じ場所へコピーします。コピーできたら、変更を退避して更新します。ここから手順3が終わるまで、新しく開いたターミナルにはエイリアスなどの設定が入りません。
+スクリプトは次の順に進みます。
 
-```bash
-git stash && git pull
-```
+1. 今の設定を`~/dotfiles-backup/`へ保存する
+2. コミットしていない変更を`git stash`に退避して、リポジトリを更新する
+3. Gitの名前、メール、署名鍵などを、リポジトリの外のファイルへ移す
+4. 変更内容を表示し、確認してから適用する
+5. 使わなくなったアプリを、1つずつ確認しながら消す
 
-`.zshenv_local`と`.zshenv_secrets_local`に値を書いていた場合は、リンクを外して実ファイルに戻します。
+DBeaverの接続設定が必要なら、消す前に書き出してください。
 
-```bash
-rm -f ~/.zshenv_local ~/.zshenv_secrets_local && cp ~/dotfiles-backup/.zshenv_* ~/
-```
+## 2. 手で行うこと
 
-DBeaverの接続設定が必要なら、ここで書き出しておきます。
-
-## 2. Nixの自動削除を止める
-
-`cleanup`を`none`に変えてあるので、一度だけ適用します。
-
-```bash
-sudo darwin-rebuild switch --flake ~/dotfiles/nix#default --impure
-```
-
-終わったら、アプリが残っていることを確認します。
-
-## 3. miseで適用する
-
-[README](../README.md)の手順で適用します。次のように止まったときは、内容を見て選びます。
-
-- `~/.config/mise`や`~/.codex/AGENTS.md`がすでにある: `mise bootstrap --force-dotfiles`で置き換えます。元のファイルは`~/.local/state/mise/dotfiles-backups/`に残ります。
-- Claudeのアプリは、適用の前に終了しておきます。設定ファイルの同時書き込みを避けるためです。
-
-`~/.claude/settings.json`には、まだ値がない項目だけを足します。すでに`permissions.deny`がある場合は変わらないので、`~/.ssh`と`~/.aws`の拒否ルールを手で足してください。
-
-Karabinerの設定は、今のMacから取り込みます。
+- `~/.claude/settings.json`に`permissions.deny`がすでにある場合は、`Read(~/.ssh/**)`と`Read(~/.aws/**)`を足します。今のルールを消さないよう、自動では変えません。
+- Karabinerの設定を、今のMacから取り込みます。
 
 ```bash
 cd ~/dotfiles && mise dot add --path mise.toml --source config/karabiner ~/.config/karabiner
 ```
 
-## 4. 動作を確認してからNixを消す
+## 3. 数日使ってからNixを撤去する
 
-新しいターミナルで`which -a git fzf delta`などを実行し、miseかHomebrewのものが先に出ることを確認します。問題がなければ、Nixを撤去します。このとき`nix/`フォルダーも消します。
+新しいターミナルで、miseかHomebrewのコマンドが先に出ることを確認します。
+
+```bash
+which -a git fzf delta gh jq
+```
+
+問題がなければ、nix-darwin、Nix本体の順に消します。
+
+```bash
+sudo nix --extra-experimental-features "nix-command flakes" run nix-darwin#darwin-uninstaller
+```
+
+```bash
+/nix/nix-installer uninstall
+```
+
+最後に、このリポジトリの`nix/`フォルダーを消します。
+
+## 元に戻すとき
+
+設定ファイルは`~/dotfiles-backup/`と`~/.local/state/mise/dotfiles-backups/`に残っています。Nixを撤去するまでは、以前のCLIもそのまま残ります。
