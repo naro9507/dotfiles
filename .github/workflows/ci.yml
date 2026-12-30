@@ -5,10 +5,6 @@ on:
     branches: [master]
   pull_request:
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
 
@@ -25,6 +21,13 @@ jobs:
       - uses: actions/checkout@v5
       - run: curl -fsSL https://mise.run | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: mise trust && mise run lint
+      - name: CLIの版を固定するファイルを表示する
+        env:
+          MISE_CONFIG_DIR: ${{ github.workspace }}/config/mise
+          MISE_ENV: work
+        run: |
+          mise lock --global --platform macos-arm64
+          for f in config/mise/*.lock; do echo "--- $f"; cat "$f"; done
 
   # まっさらなMacに、実際にアプリとCLIと設定を入れて確かめる
   bootstrap:
@@ -50,10 +53,6 @@ jobs:
           mise bootstrap packages status --missing
           mise bootstrap macos defaults status
           cd "$HOME" && mise ls --current --missing
-      - name: 固定した版とリポジトリの差分を表示する
-        run: |
-          git status --short
-          for f in config/mise/*.lock; do echo "--- $f"; cat "$f"; done
       - name: 新しいシェルで動くか確かめる
         run: |
           zsh -lic 'for c in aws delta fzf gh ghq gitleaks jq lazygit rg sheldon starship gcloud; do whence -p $c || exit 1; done; whence -w git-grep cd-gitroot; alias lzg'
