@@ -1,0 +1,29 @@
+#!/bin/zsh
+
+# このMacだけの環境変数(Git対象外)
+[[ -f $HOME/.zshenv_local ]] && source $HOME/.zshenv_local
+
+# 履歴(macOSの/etc/zshrcが上書きするので、zshenvではなくここで設定する)
+HISTFILE=$HOME/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+
+# PATH
+typeset -U path fpath
+path=($HOME/.local/bin /opt/homebrew/bin /opt/homebrew/sbin $path)
+fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
+export PNPM_HOME=$HOME/Library/pnpm
+path=($PNPM_HOME $path)
+
+# CLI(config/mise/config.toml)
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+
+# 自作の関数とエイリアス
+source $HOME/.config/zsh/functions.zsh
+source $HOME/.config/zsh/aliases.zsh
+
+# プラグイン(config/sheldon/plugins.toml)
+(( $+commands[sheldon] )) && eval "$(sheldon source)"
+
+# プロンプト
+(( $+commands[starship] )) && eval "$(starship init zsh)"

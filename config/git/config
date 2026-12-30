@@ -1,12 +1,13 @@
-# This is Git's per-user configuration file.
-[user]
-# Please adapt and uncomment the following lines:
-	name = naro9507
-	email = naohiro.7.vfh@gmail.com
-	signingkey = ~/.ssh/github_ed25519.pub
+# 共通のGit設定。名前・メール・署名鍵は書かない(mise run git-identity で identity に保存する)。
+# ツールや git config --global の書き込みは ~/.gitconfig に入り、このファイルは変わらない。
+[include]
+	path = ~/.config/git/identity
+
+# ~/work/ の下では会社用の名前とメールに切り替える
+[includeIf "gitdir:~/work/"]
+	path = ~/.config/git/work
 
 [core]
-	excludesfile = ~/.gitignore_global
     pager = delta
 
 [interactive]

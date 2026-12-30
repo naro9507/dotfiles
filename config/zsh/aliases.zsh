@@ -35,14 +35,6 @@ alias ghprc='gh pr checkout $(gh pr list | fzf --layout=reverse | awk "{print \$
 alias ghprs='gh pr list --web'
 alias ghrepo='gh repo view --web'
 
-# Git Flow
-alias gffs='git pull origin develop && git flow feature start $1'
-alias gfff='git flow feature finish $(git branch | grep "feature" | fzf --layout=reverse | awk "{print \$2}") | sed "s/feature\///")'
-alias gfhs='git pull origin master && git flow hotfix start $1'
-alias gfhf='git flow hotfix finish $(git branch | grep "hotfix" | fzf --layout=reverse | awk "{print \$2}" | sed "s/hotfix\///")'
-alias gfrs='git pull origin develop && git flow release start $1'
-alias gfrf='git pull origin master && git pull origin develop && git flow release finish $(git branch | grep "release" | fzf --layout=reverse | awk "{print \$2}" | sed "s/release\///")'
-
 # NPM
 alias npm-run='npm-run'
 

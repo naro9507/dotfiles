@@ -26,8 +26,13 @@ vendor/
 ## xyz.local-history
 **/.history/**
 
-# Claude Code
-**/.claude/**/*
+# Claude Code(skillsや共有設定はコミットできるように、個人用のものだけ無視する)
+**/.claude/worktrees/
+**/.claude/settings.local.json
+
+# mise(そのMacだけの設定)
+mise.local.toml
+mise.*.local.toml
 
 # Local enviroment variables
 .zshenv_local
