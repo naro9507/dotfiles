@@ -73,7 +73,6 @@ run = [
 
 # --- macOS ---------------------------------------------------------------
 [bootstrap.settings.macos.power]
-lidwake = true
 displaysleep = 15
 
 [bootstrap.settings.macos.defaults.NSGlobalDomain]

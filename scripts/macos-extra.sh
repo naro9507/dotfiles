@@ -6,6 +6,8 @@ set -uo pipefail
 sudo systemsetup -settimezone Asia/Tokyo
 # 起動音を消す
 sudo nvram SystemAudioVolume=" "
+# ふたを開けたら起きる(ふたの無いMacでは毎回「未設定」と判定されるため、miseでは宣言しない)
+sudo pmset -a lidwake 1
 # 充電中はスリープしない
 sudo pmset -c sleep 0
 # フリーズしたら自動で再起動する
