@@ -1,0 +1,9 @@
+#!/bin/bash
+# 秘密の値がコミットに混ざっていないか調べる。gitleaksは mise で入る。
+set -euo pipefail
+
+if ! command -v mise >/dev/null; then
+  echo "miseが見つからないため、秘密の検査ができません。" >&2
+  exit 1
+fi
+mise x gitleaks -- gitleaks git --staged --redact --no-banner

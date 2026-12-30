@@ -1,0 +1,18 @@
+# どのフォルダーでも使うCLI。会社用は config.work.toml に書く。
+# terraformや言語の版は、使うリポジトリの mise.toml に書く。
+[settings]
+lockfile = true
+minimum_release_age = "3d" # 公開直後の版を避ける
+
+[tools]
+awscli = "latest"
+delta = "latest"
+fzf = "latest"
+gh = "latest"
+ghq = "latest"
+gitleaks = "latest"
+jq = "latest"
+lazygit = "latest"
+ripgrep = "latest"
+sheldon = "latest"
+starship = "latest"

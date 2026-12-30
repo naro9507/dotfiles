@@ -1,0 +1,48 @@
+shell = "zsh"
+
+# 補完。fpathに入れてから compinit を実行する
+[plugins.zsh-completions]
+github = "zsh-users/zsh-completions"
+dir = "src"
+apply = ["fpath"]
+
+[plugins.compinit]
+inline = "autoload -Uz compinit && compinit"
+
+# gitルートにcd
+[plugins.cd-gitroot]
+github = "mollifier/cd-gitroot"
+
+# 移動強化
+[plugins.enhancd]
+github = "babarot/enhancd"
+use = ["init.sh"]
+
+# 長時間かかったコマンドの終了通知
+[plugins.zsh-background-notify]
+github = "t413/zsh-background-notify"
+
+# 過去の履歴を灰色で提案
+[plugins.zsh-autosuggestions]
+github = "zsh-users/zsh-autosuggestions"
+use = ["zsh-autosuggestions.zsh"]
+
+# git add や reset をfzfで操作
+[plugins.git-fuzzy]
+github = "bigH/git-fuzzy"
+dir = "bin"
+apply = ["PATH"]
+
+# gitの操作をfzfで強化
+[plugins.forgit]
+github = "wfxr/forgit"
+use = ["forgit.plugin.zsh"]
+
+# コマンドの色分け。history-substring-searchより先に読み込む
+[plugins.zsh-syntax-highlighting]
+github = "zsh-users/zsh-syntax-highlighting"
+use = ["zsh-syntax-highlighting.zsh"]
+
+[plugins.zsh-history-substring-search]
+github = "zsh-users/zsh-history-substring-search"
+use = ["zsh-history-substring-search.zsh"]

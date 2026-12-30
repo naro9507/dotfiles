@@ -1,13 +1,44 @@
 name: CI
 
-on: [push]
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  MISE_VERSION: v2026.12.22
+  MISE_YES: "1"
+  GITHUB_TOKEN: ${{ github.token }}
+
 jobs:
-  test:
-    runs-on: macOS-latest
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: curl -fsSL https://mise.run | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: mise trust && mise run lint
+      - name: CLIの版を固定するファイルが古くないか確かめる
+        env:
+          MISE_CONFIG_DIR: ${{ github.workspace }}/config/mise
+          MISE_ENV: work
+        run: |
+          mise lock --global --platform macos-arm64
+          git diff --exit-code -- config/mise
+
+  # まっさらなMacに、実際にアプリとCLIと設定を入れて確かめる。
+  # 用途ごとにMacを分けると割り当て待ちで打ち切られやすいので、1台で順に確かめる。
+  bootstrap:
+    runs-on: macos-latest
     timeout-minutes: 60
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v2
-      - name: Install dotfiles
-        run: |
-          /bin/zsh ./install.zsh
+      - uses: actions/checkout@v5
+      - run: curl -fsSL https://mise.run | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: mise trust
+      - name: 会社用
+        run: .github/scripts/check-bootstrap.sh work
+      - name: 私用
+        run: .github/scripts/check-bootstrap.sh personal

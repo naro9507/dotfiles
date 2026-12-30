@@ -1,0 +1,57 @@
+# 共通のGit設定。名前・メール・署名鍵は書かない(mise run git-identity で identity に保存する)。
+# ツールや git config --global の書き込みは ~/.gitconfig に入り、このファイルは変わらない。
+[include]
+	path = ~/.config/git/identity
+
+# ~/work/ の下では会社用の名前とメールに切り替える
+[includeIf "gitdir:~/work/"]
+	path = ~/.config/git/work
+
+[core]
+    pager = delta
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true  # use n and N to move between diff sections
+    line-numbers = true
+	side-by-side = true
+
+[merge]
+    conflictStyle = zdiff3
+
+[fetch]
+    prune = true
+
+[commit]
+	gpgsign = true
+
+[pull]
+	rebase = true
+
+[push]
+	default = current
+
+[difftool "sourcetree"]
+	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
+	path = 
+
+[mergetool "sourcetree"]
+	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
+	trustExitCode = true
+
+[alias]
+	alias = !git config --list | grep 'alias\\.' | sed 's/alias\\.\\([^=]*\\)=\\(.*\\)/\\1\\\t => \\2/' | sort
+    logg = log --graph --date=relative --pretty=tformat:'%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%an %ad)%Creset'
+	commit = commit -m
+    amend = commit --amend
+	# ブランチ移動せずに指定したブランチを最新にする
+	update = "!f () { if [ -z '$(git diff HEAD..$1)' ]; then git pull origin; else git branch -D $1; git fetch origin $1:$1; git branch -u origin/$1 $1; fi; }; f"
+	pushf = push --force-with-lease --force-if-includes
+	cz = czg
+
+[rerere]
+	enabled = true
+[gpg]
+	format = ssh

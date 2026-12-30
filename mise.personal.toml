@@ -1,0 +1,7 @@
+# 私用のMacだけに入れるアプリ。
+[bootstrap.packages]
+"brew-cask:bitwarden" = "latest"
+"brew-cask:linear" = "latest"
+"brew-cask:rex-app" = "latest"
+"brew-cask:handy" = "latest"
+"brew-cask:shottr" = "latest" # 仕事で使う場合は有料ライセンスが必要

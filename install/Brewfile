@@ -1,4 +1,0 @@
-# DEPRECATED: Package management has migrated to nix-darwin.
-# - CLI tools: see nix/home.nix (managed via nixpkgs / home-manager)
-# - GUI apps / casks: see nix/darwin.nix (managed via nix-darwin homebrew module)
-# - This file is kept for reference only. Do not run 'brew bundle'.

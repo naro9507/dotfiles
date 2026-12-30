@@ -1,0 +1,7 @@
+# このMacだけの設定(会社名やメールアドレスを含むことがある)
+*.local.toml
+.zshenv_local
+.zshenv_secrets_local
+.claude/worktrees/
+.claude/settings.local.json
+.DS_Store
