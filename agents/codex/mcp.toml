@@ -1,0 +1,4 @@
+# Codexで使うMCPサーバー。トークンは書かず、ログイン方式か環境変数を使う。
+# 例:
+# [mcp_servers.linear]
+# url = "https://mcp.linear.app/mcp"

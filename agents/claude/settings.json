@@ -1,0 +1,9 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "excludedCommands": ["docker *"]
+  },
+  "permissions": {
+    "deny": ["Read(~/.ssh/**)", "Read(~/.aws/**)"]
+  }
+}
