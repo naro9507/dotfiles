@@ -66,10 +66,11 @@ if [[ -L $HOME/.gitconfig && -e $backup/.gitconfig ]]; then
     key="${entry%%$'\n'*}"
     value="${entry#*$'\n'}"
     case $key in user.* | core.excludesfile) continue ;; esac
-    shared="$(git config --file config/git/config --get-all "$key" || true)"
-    if [[ $'\n'"$shared"$'\n' != *$'\n'"$value"$'\n'* ]]; then
-      git config --file "$HOME/.gitconfig" --add "$key" "$value"
+    if shared="$(git config --file config/git/config --get-all "$key")" &&
+      [[ $'\n'"$shared"$'\n' == *$'\n'"$value"$'\n'* ]]; then
+      continue
     fi
+    git config --file "$HOME/.gitconfig" --add "$key" "$value"
   done < <(git config --file "$backup/.gitconfig" --list -z)
 fi
 
