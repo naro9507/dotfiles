@@ -34,6 +34,8 @@ echo "保存先: $backup"
 
 say "2/5 リポジトリを更新する"
 if ! git diff --quiet HEAD; then
+  # git add -N だけしたファイルがあると stash が失敗するので、追跡中の変更を先にステージする
+  git add -u
   git stash push -m "miseへ移行する前の変更"
   echo "コミットしていない変更は git stash に退避しました。"
 fi
